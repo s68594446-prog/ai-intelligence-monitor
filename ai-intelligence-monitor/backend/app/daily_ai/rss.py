@@ -82,7 +82,7 @@ class RssDiscoveryAdapter:
             raise ValueError("RSS max_items must be between 1 and 20")
         try:
             response = self.client.get(feed_url)
-        except (httpx.TimeoutException, httpx.NetworkError) as exc:
+        except (httpx.TimeoutException, httpx.NetworkError, httpx.TooManyRedirects) as exc:
             raise RssError(StableStatus.UPSTREAM_ERROR, detail=type(exc).__name__) from None
         if response.status_code == 429:
             raise RssError(StableStatus.RATE_LIMITED)
